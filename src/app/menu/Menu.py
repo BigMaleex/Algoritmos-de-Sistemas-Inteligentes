@@ -3,6 +3,7 @@ from app.algorithms.DecisionTreeRegression import DecisionTreeRegression
 from app.algorithms.Graphs import GraphMenu
 from app.algorithms.KNeighbors import KNeighborsClassifier
 from app.algorithms.LogisticRegression import LogisticRegressionExample
+from app.algorithms.Vision import DetectorRoboflow
 
 
 class Menu:
@@ -20,7 +21,8 @@ class Menu:
                 "3- Regresión de arboles de decisión\n"
                 "4- Regresión logística\n"
                 "5- Arboles aleatorios\n"
-                "6- Salir\n"
+                "6- Detector de objetos"
+                "7- Salir\n"
 
             ))
 
@@ -51,6 +53,24 @@ class Menu:
                     decisionTreeRegression.run()
 
                 case 6:
+
+                    detector = DetectorRoboflow(
+                        api_key="MHi89LKo8UYHhz6",
+                        workspace="maleex",
+                        project_name="detector",
+                        version=3,
+                        url_cam="http://192.168.100.106:4747/0"
+                    )
+
+
+                    try:
+                        detector.iniciar_deteccion()
+                    except Exception as e:
+                        print(f"Error en el sistema: {e}")
+                    finally:
+                        detector.detener()
+
+                case 7:
 
                     exit()
 
